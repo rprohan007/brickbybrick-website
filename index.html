@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrickByBrick - The Property SIP</title>
+    <!-- 1. Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 3. Your Custom Stylesheet (can be empty) -->
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        // Configuration for Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 bg-gray-900 bg-opacity-80 backdrop-blur-md z-50 border-b border-gray-700/50">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- *** MODIFIED: Logo Image *** -->
+            <a href="#home">
+                <img src="logo.png" alt="BrickByBrick Logo" class="h-10 w-auto">
+            </a>
+            <!-- Nav Links (Desktop) -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#problem" class="text-gray-300 hover:text-red-500">The Problem</a>
+                <a href="#how-it-works" class="text-gray-300 hover:text-red-500">How It Works</a>
+                <a href="#security" class="text-gray-300 hover:text-red-500">Security</a>
+                <a href="#faq" class="text-gray-300 hover:text-red-500">FAQ</a>
+            </div>
+            <!-- CTA Button (Desktop) -->
+            <a href="#waitlist" class="hidden md:block bg-red-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-red-500 transition-colors">
+                Join Waitlist
+            </a>
+            <!-- Mobile Menu Button (Hamburger) -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-800 border-t border-gray-700">
+            <a href="#problem" class="block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-red-500">The Problem</a>
+            <a href="#how-it-works" class="block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-red-500">How It Works</a>
+            <a href="#security" class="block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-red-500">Security</a>
+            <a href="#faq" class="block px-6 py-3 text-gray-300 hover:bg-gray-700 hover:text-red-500">FAQ</a>
+            <a href="#waitlist" class="block px-6 py-4 bg-red-600 text-white text-center font-semibold hover:bg-red-500">Join Waitlist</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Hero (Welcome) -->
+        <section id="home" class="pt-32 pb-24 max-w-6xl mx-auto px-6 text-center min-h-[90vh] flex flex-col justify-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                The ₹10 Lakh barrier locks 140M young Indians out of real estate.
+                <span class="block text-red-500 mt-2">We're fixing that.</span>
+            </h1>
+            <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
+                BrickByBrick is the first 'Property SIP' that helps you save small monthly amounts to buy a share in SEBI-approved, high-return properties.
+            </p>
+
+            <!-- *** NEW INCENTIVE SECTION *** -->
+            <div class="mt-10 max-w-lg mx-auto bg-gray-800 rounded-lg p-6 border border-gray-700">
+                <h3 class="text-lg font-semibold text-white">Join the waitlist today for:</h3>
+                <ul class="mt-4 space-y-2 text-gray-300 text-left">
+                    <li class="flex items-start">
+                        <svg class="flex-shrink-0 w-5 h-5 text-green-400 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>**Priority Early Access** before we go public.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="flex-shrink-0 w-5 h-5 text-green-400 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>A **Special Launch-Day Bonus** on your first Property SIP.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <svg class="flex-shrink-0 w-5 h-5 text-green-400 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                        <span>**Exclusive** founder updates and investing tips.</span>
+                    </li>
+                </ul>
+            </div>
+            <!-- *** END NEW SECTION *** -->
+
+            <!-- Waitlist Form -->
+            <form id="waitlist-form-hero" class="mt-8 max-w-lg mx-auto"> <!-- Changed margin from mt-10 to mt-8 -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input id="email-hero" name="Email" type="email" autocomplete="email" required
+                           class="flex-1 w-full rounded-lg border-gray-700 bg-gray-800 px-5 py-3 text-base text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                           placeholder="Enter your email address">
+                    <button type="submit"
+                            class="rounded-lg bg-red-600 text-white font-semibold px-6 py-3 shadow-lg hover:bg-red-500 transition-colors duration-200">
+                        Join the Waitlist
+                    </button>
+                </div>
+            </form>
+            <p id="form-message-hero" class="mt-4 text-green-400 h-6"></p>
+        </section>
+
+        <!-- Section 2: The Problem -->
+        <section id="problem" class="py-24 bg-gray-800">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">The Great Disconnect</h2>
+                    <p class="mt-4 text-lg text-gray-300">
+                        Traditional investing wasn't built for the new generation.
+                    </p>
+                </div>
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <!-- Point 1 -->
+                    <div class="flex flex-col items-center text-center p-6 bg-gray-900 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-red-600 text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+                        </div>
+                        <h3 class="mt-6 text-xl font-semibold text-white">High ₹10 Lakh Minimums</h3>
+                        <p class="mt-2 text-base text-gray-300">Regulated, high-return properties lock out most young, salaried investors.</p>
+                    </div>
+                    <!-- Point 2 -->
+                    <div class="flex flex-col items-center text-center p-6 bg-gray-900 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-red-600 text-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m0 0v-.375c0-.621.504-1.125-1.125-1.125H3.875c-.621 0-1.125.504-1.125 1.125v.375m0 0H2.25M3 15h12M12 15V6" /></svg>
+                        </div>
+                        <h3 class="mt-6 text-xl font-semibold text-white">The 'SIP vs. Lump Sum' Gap</h3>
+                        <p class="mt-2 text-base text-gray-300">Your disciplined ₹10,000 monthly SIP habit doesn't fit the old investment model.</p>
+                    </div>
+                    <!-- Point 3 -->
+                    <div class="flex flex-col items-center text-center p-6 bg-gray-900 rounded-lg shadow-lg">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-red-600 text-white">
+                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8.25V18a2.25 2.25 0 0 0 2.25 2.25h13.5A2.25 2.25 0 0 0 21 18V8.25M3 8.25c0-1.036 1.007-1.875 2.25-1.875h13.5c1.243 0 2.25.84 2.25 1.875M3 8.25v-1.5A2.25 2.25 0 0 1 5.25 4.5h13.5A2.25 2.25 0 0 1 21 6.75v1.5m-18 0h18" /></svg>
+                        </div>
+                        <h3 class="mt-6 text-xl font-semibold text-white">A Broken Bridge</h3>
+                        <p class="mt-2 text-base text-gray-300">SEBI's new SM REITs are great, but there is no on-ramp for the "SIP-first" generation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: How It Works -->
+        <section id="how-it-works" class="py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">Your Simple Path to Property Ownership</h2>
+                    <p class="mt-4 text-lg text-gray-300">
+                        We connect your savings habit directly to a high-value asset in three simple steps.
+                    </p>
+                </div>
+                <!-- 3-Step Process -->
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col">
+                        <span class="text-5xl font-extrabold text-red-500">01</span>
+                        <h3 class="mt-4 text-2xl font-semibold text-white">Start Your Property SIP</h3>
+                        <p class="mt-2 text-base text-gray-300">Save a flexible amount (e.g., ₹5,000/month). Your money grows safely in a low-risk, SEBI-regulated fund while you save.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col">
+                        <span class="text-5xl font-extrabold text-red-500">02</span>
+                        <h3 class="mt-4 text-2xl font-semibold text-white">Track Your Goal</h3>
+                        <p class="mt-2 text-base text-gray-300">Watch your savings grow towards the ₹10 Lakh goal in your dashboard and browse pre-vetted, SEBI-approved properties.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col">
+                        <span class="text-5xl font-extrabold text-red-500">03</span>
+                        <h3 class="mt-4 text-2xl font-semibold text-white">Invest & Own</h3>
+                        <p class="mt-2 text-base text-gray-300">Hit your ₹10 Lakh goal, invest seamlessly in a regulated SM REIT, and start earning real rental income and property appreciation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Trust & Security -->
+        <section id="security" class="py-24 bg-gray-800">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <!-- Text Content -->
+                    <div class="">
+                        <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">Your Security is Our Foundation</h2>
+                        <p class="mt-4 text-lg text-gray-300">
+                            We are a technology platform, not a bank. Your trust is our most important asset, and your money is always held by regulated partners.
+                        </p>
+                        <ul class="mt-10 space-y-6">
+                            <li class="flex gap-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-7 h-7 text-red-500 flex-shrink-0"><path fill-rule="evenodd" d="M9 1.5V3.123A4.5 4.5 0 0 0 4.5 7.5v5.379A4.5 4.5 0 0 0 1.5 17.25V18.5h17v-1.25a4.5 4.5 0 0 0-3-4.371V7.5A4.5 4.5 0 0 0 11 3.123V1.5A.75.75 0 0 0 10.25.75h-.5A.75.75 0 0 0 9 1.5Zm0 3.375V6.75h2V4.875A2.999 2.999 0 0 1 15.5 7.5v5.379a2.999 2.999 0 0 1-1.5 2.598V17H6v-1.523a2.999 2.999 0 0 1-1.5-2.598V7.5A2.999 2.999 0 0 1 9 4.875Z" clip-rule="evenodd" /></svg>
+                                <span class="text-base text-gray-200"><strong class="font-semibold text-white">SEBI-Regulated Partners:</strong> We only partner with SEBI-approved SM REIT Managers and Asset Management Companies (AMCs).</span>
+                            </li>
+                            <li class="flex gap-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-7 h-7 text-red-500 flex-shrink-0"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd" /></svg>
+                                <span class="text-base text-gray-200"><strong class="font-semibold text-white">We Never Hold Your Funds:</strong> Your money is always held securely by our regulated partners, either in your name or in the final, regulated SM REIT.</span>
+                            </li>
+                            <li class="flex gap-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-7 h-7 text-red-500 flex-shrink-0"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd" /></svg>
+                                <span class="text-base text-gray-200"><strong class="font-semibold text-white">Bank-Grade Encryption:</strong> Your personal data and transactions are protected with the highest standards of digital security.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Image -->
+                    <div class="flex items-center justify-center">
+                        <!-- Placeholder image with the new color scheme -->
+                        <img src="https://placehold.co/600x400/dc2626/450a0a?text=Fully+Secure" 
+                             alt="Trust and security icon" 
+                             class="rounded-lg shadow-xl bg-red-900">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: FAQ -->
+        <section id="faq" class="py-24">
+            <div class="max-w-3xl mx-auto px-6">
+                <h2 class="text-3xl font-extrabold tracking-tight text-center sm:text-4xl text-white">Your Questions, Answered</h2>
+                <div class="mt-12 divide-y divide-gray-700">
+                    
+                    <!-- FAQ 1: Why not a stock app? -->
+                    <details class="py-6 group" open>
+                        <summary class="text-lg font-medium text-white cursor-pointer list-none flex justify-between">
+                            Why use this? Why not just save in a stock broking app or an FD?
+                            <span class="text-red-500 text-2xl font-light transform transition-transform duration-200 group-open:rotate-45">+</span>
+                        </summary>
+                        <div class="mt-4 text-base text-gray-300 space-y-4">
+                            <p>This is our core advantage. Stock broking apps and FDs are just **tools**; we provide the complete, automated **journey**.</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>The "Dead End" Problem:</strong> After 4 years, a stock broking app leaves you with `₹10 Lakhs` and a "Now what?" You must manually redeem, find a separate platform, create a new account, do KYC again, and figure out the complex investment process.</li>
+                                <li><strong>The Automated Bridge:</strong> We are the **only** platform that seamlessly connects your savings pot to the final investment. When you hit your goal, you just tap "Invest Now." We handle the rest.</li>
+                                <li><strong>Motivation & Gamification:</strong> A line item in a trading app (`Liquid Fund: ₹150,000`) is not motivating. Our app is a behavioral tool that shows your progress visually ("You're 15% of the way to owning the Bangalore Office!"), which is essential to keep you saving for the long term.</li>
+                                <li><strong>The Integrated "Showroom":</strong> We connect the boring habit of saving to the exciting goal. You can browse and "target" the pre-vetted, SEBI-approved property you're saving for, right from day one.</li>
+                            </ul>
+                            <p class="font-semibold text-white">Stock broking apps give you a tool. We give you the "one-click" checkout for real estate.</p>
+                        </div>
+                    </details>
+                    
+                    <!-- FAQ 2: Security & Trust -->
+                    <details class="py-6 group">
+                        <summary class="text-lg font-medium text-white cursor-pointer list-none flex justify-between">
+                            Is this a scam? Is my money safe from fraud?
+                            <span class="text-red-500 text-2xl font-light transform transition-transform duration-200 group-open:rotate-45">+</span>
+                        </summary>
+                        <div class="mt-4 text-base text-gray-300 space-y-4">
+                           <p>This is our #1 priority. We are a technology platform, not a fund, and **we never hold your money directly.**</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>App Security:</strong> Our app uses bank-grade encryption and secure payment gateways for all transactions.</li>
+                                <li><strong>Phase 1 (Saving):</strong> Your monthly 'Property SIP' is held with a **SEBI-regulated custodian** and invested in a low-risk liquid fund *in your name*. You can track its value 24/7.</li>
+                                <li><strong>Phase 2 (Investing):</strong> When you reach your `₹10 Lakh` goal, the investment is a direct transaction from you to the **SEBI-regulated SM REIT** partner.</li>
+                            </ul>
+                            <p>Your money is *always* held by a top-tier regulated entity.</p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 3: Regulation & Management -->
+                    <details class="py-6 group">
+                        <summary class="text-lg font-medium text-white cursor-pointer list-none flex justify-between">
+                            Who manages my money and picks the properties? Where is SEBI?
+                            <span class="text-red-500 text-2xl font-light transform transition-transform duration-200 group-open:rotate-45">+</span>
+                        </summary>
+                        <div class="mt-4 text-base text-gray-300 space-y-4">
+                            <p>We separate the job of 'saving' from 'real estate management' to ensure expertise and security.</p>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>Who Manages Savings (Phase 1):</strong> Your savings are managed by a **SEBI-registered Asset Management Company (AMC)**, the same companies that run standard mutual funds.</li>
+                                <li><strong>Who Manages Properties (Phase 2):</strong> We **do not** pick properties. We partner with established, **SEBI-regulated SM REIT** platforms (like Property Share). *They* are the legal experts responsible for all vetting, due diligence, and property management.</li>
+                                <li><strong>Where is SEBI?:</strong> SEBI regulates the *final asset* you invest in (the SM REIT), ensuring it's legitimate, compliant, and professionally managed. Our app is the compliant bridge to access that secure environment.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 4: Process & Returns -->
+                    <details class="py-6 group">
+                        <summary class="text-lg font-medium text-white cursor-pointer list-none flex justify-between">
+                            How do I actually make money?
+                            <span class="text-red-500 text-2xl font-light transform transition-transform duration-200 group-open:rotate-45">+</span>
+                        </summary>
+                        <div class="mt-4 text-base text-gray-300 space-y-4">
+                            <p>You earn returns in two separate phases:</p>
+                             <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>Return #1 (The 'SIP' Return):</strong> While you are saving (Phase 1), your money is invested in a low-risk liquid fund, where it earns interest (e.g., 5-7% APY). This helps your savings grow faster.</li>
+                                <li><strong>Return #2 (The 'Real Estate' Return):</strong> Once you "graduate" and invest your `₹10 Lakhs` (Phase 2), you stop earning the SIP return and start earning *property returns*. This includes your share of monthly rental income and any long-term property value appreciation.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- FAQ 5: Property Info -->
+                    <details class="py-6 group">
+                        <summary class="text-lg font-medium text-white cursor-pointer list-none flex justify-between">
+                            How do I know the properties are any good?
+                            <span class="text-red-500 text-2xl font-light transform transition-transform duration-200 group-open:rotate-45">+</span>
+                        </summary>
+                        <div class="mt-4 text-base text-gray-300 space-y-4">
+                            <p>You won't be saving 'blindly.' Our app's main job is transparency. While you are in the saving phase, you can browse a **live "showroom"** of the properties our SEBI-regulated partners are offering.</p>
+                            <p>For every property, you'll see detailed location reports, tenant details, rental yields, and the full due diligence reports. This way, you stay motivated and informed, knowing exactly what you're working towards.</p>
+                        </div>
+                    </details>
+                    
+                    <!-- FAQ 6: App Engagement -->
+                    <details class="py-6 group">
+                        <summary class="text-lg font-medium text-white cursor-pointer list-none flex justify-between">
+                            This is a long-term goal. How will you keep me motivated?
+                            <span class="text-red-500 text-2xl font-light transform transition-transform duration-200 group-open:rotate-45">+</span>
+                        </summary>
+                        <div class="mt-4 text-base text-gray-300 space-y-4">
+                            <p>You are right, and "spamming" doesn't work. Our engagement is built on **value and gamification**.</p>
+                            <p>We're turning a boring goal into an exciting journey. Instead of "Deposit now!", our notifications will be:
+                                <ul class="list-disc pl-5 space-y-2 mt-2">
+                                    <li>"Congratulations! You just crossed the 20% mark for the Bangalore office property."</li>
+                                    <li>"Here's a 2-min read on how 'Rental Yield' is calculated on the property you're tracking."</li>
+                                    <li>"A new Grade-A warehouse was just listed in Pune. See the full report."</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Subscribe (Final CTA) -->
+        <section id="waitlist" class="py-24 bg-red-700">
+            <div class="max-w-3xl mx-auto px-6 text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                    Ready to build your real estate portfolio, brick by brick?
+                </h2>
+                
+                <!-- *** NEW INCENTIVE SECTION *** -->
+                <div class="mt-6 max-w-lg mx-auto text-left">
+                    <ul class="space-y-2 text-red-100">
+                        <li class="flex items-start">
+                            <svg class="flex-shrink-0 w-5 h-5 text-white mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                            <span>**Priority Early Access** before we go public.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="flex-shrink-0 w-5 h-5 text-white mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                            <span>A **Special Launch-Day Bonus** on your first Property SIP.</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- *** END NEW SECTION *** -->
+
+                <form id="waitlist-form-cta" class="mt-8 max-w-lg mx-auto"> <!-- Changed margin from mt-10 to mt-8 -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input id="email-cta" name="Email" type="email" autocomplete="email" required
+                               class="flex-1 w-full rounded-lg border-transparent bg-red-50 px-5 py-3 text-base text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white"
+                               placeholder="Enter your email address">
+                        <button type="submit"
+                                class="rounded-lg bg-gray-900 text-white font-semibold px-6 py-3 shadow-lg hover:bg-gray-700 transition-colors duration-200">
+                            Join Now
+                        </button>
+                    </div>
+                </form>
+                <p id="form-message-cta" class="mt-4 text-white h-6"></p> 
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700">
+        <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left">
+                <!-- *** MODIFIED: Text Logo in Footer *** -->
+                <a href="#home" class="text-xl font-bold text-white">
+                    Brick<span class="text-red-500">By</span>Brick
+                </a>
+                <p class="mt-2 text-sm text-gray-400">Breaking down the barriers to real estate investment.</p>
+            </div>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <!-- *** MODIFIED: Links point to new HTML pages *** -->
+                <a href="privacy.html" target="_blank" class="text-gray-400 hover:text-white">Privacy Policy</a>
+                <a href="terms.html" target="_blank" class="text-gray-400 hover:text-white">Terms</a>
+                <!-- *** MODIFIED: Email updated *** -->
+                <a href="mailto:connect.brickbybrick@gmail.com" class="text-gray-400 hover:text-white">connect.brickbybrick@gmail.com</a>
+            </div>
+        </div>
+        <div class="bg-gray-900">
+            <div class="max-w-6xl mx-auto px-6 py-4">
+                <!-- *** MODIFIED: Added TM Symbol *** -->
+                <p class="text-center text-sm text-gray-500">
+                    &copy; 2025 BrickByBrick™. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Your Custom JavaScript File -->
+    <script src="script.js"></script>
+    
+</body>
+</html>
